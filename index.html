@@ -103,6 +103,25 @@
 
     .header-logo-text span { color: var(--teal); }
 
+    /* Header App Store button */
+    .header-appstore {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--teal);
+      color: var(--navy);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.82rem;
+      padding: 0.5rem 1.1rem;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+    .header-appstore:hover { opacity: 0.88; transform: translateY(-1px); }
+    .header-appstore svg { width: 14px; height: 14px; fill: var(--navy); flex-shrink: 0; }
+
     /* HERO */
     .hero {
       position: relative;
@@ -128,7 +147,10 @@
       text-transform: uppercase;
       margin-bottom: 2.5rem;
       animation: fadeUp 0.6s ease both;
+      text-decoration: none;
+      transition: background 0.2s;
     }
+    .hero-badge:hover { background: rgba(0, 201, 177, 0.18); }
 
     .hero-badge-dot {
       width: 6px; height: 6px;
@@ -190,6 +212,7 @@
     }
 
     .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-primary svg { fill: var(--navy); }
 
     .btn-secondary {
       display: inline-flex;
@@ -308,7 +331,6 @@
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), 0 0 0 0.5px var(--border);
     }
 
-    /* Active: centre, full size */
     .iphone-slide.pos-active {
       transform: translateX(0) scale(1);
       opacity: 1;
@@ -316,7 +338,6 @@
       z-index: 5;
     }
 
-    /* Adjacent: slightly behind, peeking in */
     .iphone-slide.pos-prev {
       transform: translateX(-240px) scale(0.88);
       opacity: 0.55;
@@ -331,7 +352,6 @@
       z-index: 4;
     }
 
-    /* Far sides: peeking, more faded */
     .iphone-slide.pos-far-prev {
       transform: translateX(-420px) scale(0.78);
       opacity: 0.25;
@@ -351,11 +371,9 @@
       opacity: 0;
       pointer-events: none;
       z-index: 1;
-      /* No transition on hidden — snap into place instantly so wrap feels seamless */
       transition: none;
     }
 
-    /* Dot indicators */
     .iphone-dots {
       display: flex;
       justify-content: center;
@@ -383,6 +401,27 @@
       .iphone-slide.pos-next  { transform: translateX(185px) scale(0.86); }
       .iphone-slide.pos-far-prev { transform: translateX(-340px) scale(0.76); }
       .iphone-slide.pos-far-next { transform: translateX(340px) scale(0.76); }
+    }
+
+    /* ─── APPLE PROMO VIDEO ─── */
+    .promo-video {
+      position: relative;
+      z-index: 1;
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 0 2rem 5rem;
+      text-align: center;
+    }
+
+    .promo-video .section-header {
+      margin-bottom: 2rem;
+    }
+
+    .promo-video video {
+      width: 100%;
+      border-radius: 32px;
+      display: block;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55), 0 0 0 0.5px var(--border);
     }
 
     /* ─── IPAD SCREENSHOTS — LIGHTBOX GRID ─── */
@@ -419,10 +458,7 @@
       box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--border);
     }
 
-    .ipad-card img {
-      width: 100%;
-      display: block;
-    }
+    .ipad-card img { width: 100%; display: block; }
 
     .ipad-card-overlay {
       position: absolute;
@@ -434,9 +470,7 @@
       transition: background 0.3s ease;
     }
 
-    .ipad-card:hover .ipad-card-overlay {
-      background: rgba(13, 27, 62, 0.35);
-    }
+    .ipad-card:hover .ipad-card-overlay { background: rgba(13, 27, 62, 0.35); }
 
     .ipad-expand-icon {
       width: 40px; height: 40px;
@@ -450,10 +484,7 @@
       transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
-    .ipad-card:hover .ipad-expand-icon {
-      opacity: 1;
-      transform: scale(1);
-    }
+    .ipad-card:hover .ipad-expand-icon { opacity: 1; transform: scale(1); }
 
     .ipad-expand-icon svg {
       width: 18px; height: 18px;
@@ -477,10 +508,7 @@
       transition: opacity 0.3s ease;
     }
 
-    .lightbox.open {
-      opacity: 1;
-      pointer-events: all;
-    }
+    .lightbox.open { opacity: 1; pointer-events: all; }
 
     .lightbox-backdrop {
       position: absolute;
@@ -502,14 +530,11 @@
       object-fit: contain;
     }
 
-    .lightbox.open .lightbox-img {
-      transform: scale(1);
-    }
+    .lightbox.open .lightbox-img { transform: scale(1); }
 
     .lightbox-close {
       position: absolute;
-      top: 1.5rem;
-      right: 1.5rem;
+      top: 1.5rem; right: 1.5rem;
       z-index: 3;
       width: 40px; height: 40px;
       border-radius: 50%;
@@ -745,6 +770,40 @@
       line-height: 1.7;
     }
 
+    /* ─── DOWNLOAD CTA BAND ─── */
+    .download-band {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 2rem 5rem;
+      text-align: center;
+    }
+
+    .download-band-inner {
+      background: var(--teal-dim2);
+      border: 0.5px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+    }
+
+    .download-band-inner h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .download-band-inner p {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      margin-bottom: 1.75rem;
+      line-height: 1.7;
+    }
+
     /* OPEN SOURCE */
     .opensource {
       position: relative;
@@ -799,16 +858,9 @@
       transition: color 0.2s, border-color 0.2s;
     }
 
-    .github-btn:hover {
-      color: var(--teal);
-      border-color: var(--border);
-    }
+    .github-btn:hover { color: var(--teal); border-color: var(--border); }
 
-    .github-btn svg {
-      width: 18px; height: 18px;
-      fill: currentColor;
-      flex-shrink: 0;
-    }
+    .github-btn svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
 
     /* FOOTER */
     footer {
@@ -825,16 +877,9 @@
       gap: 1rem;
     }
 
-    .footer-left {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
+    .footer-left { font-size: 0.8rem; color: var(--text-muted); }
 
-    .footer-right {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-    }
+    .footer-right { display: flex; align-items: center; gap: 1.5rem; }
 
     .footer-right a {
       font-size: 0.8rem;
@@ -844,6 +889,24 @@
     }
 
     .footer-right a:hover { color: var(--teal); }
+
+    /* App Store badge reusable */
+    .appstore-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--text-primary);
+      color: var(--navy);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.8rem 1.8rem;
+      border-radius: 14px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .appstore-badge:hover { opacity: 0.9; transform: translateY(-1px); }
+    .appstore-badge svg { width: 20px; height: 20px; fill: var(--navy); flex-shrink: 0; }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(16px); }
@@ -856,12 +919,8 @@
       transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
-    .animate-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .animate-in.visible { opacity: 1; transform: translateY(0); }
 
-    /* carousel section must never be opacity:0 since JS needs to measure it */
     .screenshots-iphone.animate-in,
     .screenshots-ipad.animate-in {
       opacity: 1;
@@ -870,12 +929,11 @@
 
     @media (max-width: 600px) {
       header { padding: 1rem 1.25rem; }
-      .hero, .mission, .pillars, .features, .opensource { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .hero, .mission, .pillars, .features, .opensource, .download-band { padding-left: 1.25rem; padding-right: 1.25rem; }
       .promo, .screenshots-ipad { padding-left: 1.25rem; padding-right: 1.25rem; }
       .opensource-card { padding: 1.75rem; }
       .hero { padding-top: 4rem; }
-      .iphone-scroll-track { padding-left: 1.25rem; padding-right: 1.25rem; }
-      .iphone-card { width: 220px; }
+      .header-appstore span { display: none; }
     }
   </style>
 </head>
@@ -889,24 +947,28 @@
       <img src="images/fint-transparent.png" alt="Fint logo" />
       <span class="header-logo-text"><span>Fint</span></span>
     </a>
+    <a href="https://apps.apple.com/us/app/fint/id6775697441" class="header-appstore" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      <span>Download on the App Store</span>
+    </a>
   </header>
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-badge">
+    <a href="https://apps.apple.com/us/app/fint/id6775697441" class="hero-badge" target="_blank" rel="noopener">
       <span class="hero-badge-dot"></span>
-      Coming to iOS, June 2026
-    </div>
+      Now Available on the App Store
+    </a>
     <h1>Your <span class="teal">Financial</span><br />Tracker.</h1>
     <p class="hero-sub">
       Scan receipts, set budgets, and understand your spending, all on your device. Your private ledger. No servers, no surveillance, no compromise.
     </p>
     <div class="hero-cta">
-      <a href="#" class="btn-primary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18.5A6.5 6.5 0 1 0 12 5.5a6.5 6.5 0 0 0 0 13zM12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-        Coming Soon on App Store
+      <a href="https://apps.apple.com/us/app/fint/id6775697441" class="btn-primary" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Download on the App Store
       </a>
-      <a href="https://github.com/chukaufo/fint" class="btn-secondary">
+      <a href="https://github.com/chukaufo/fint" class="btn-secondary" target="_blank" rel="noopener">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
         View on GitHub
       </a>
@@ -962,6 +1024,22 @@
       <span class="iphone-dot" data-index="3"></span>
       <span class="iphone-dot" data-index="4"></span>
     </div>
+  </section>
+
+  <!-- APPLE PROMO VIDEO -->
+  <section class="promo-video animate-in">
+    <div class="section-header">
+      <p class="section-label">Featured</p>
+      <h2>Now Available.</h2>
+    </div>
+    <video
+      src="images/getFint.mp4"
+      autoplay
+      loop
+      muted
+      playsinline
+      poster="images/fint-transparent.png"
+    ></video>
   </section>
 
   <!-- IPAD SCREENSHOTS — LIGHTBOX GRID -->
@@ -1127,6 +1205,18 @@
     </div>
   </section>
 
+  <!-- DOWNLOAD CTA BAND -->
+  <section class="download-band animate-in">
+    <div class="download-band-inner">
+      <h2>Ready to take control?</h2>
+      <p>Free on the App Store. No account, no subscription, no catch.</p>
+      <a href="https://apps.apple.com/us/app/fint/id6775697441" class="appstore-badge" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Download on the App Store
+      </a>
+    </div>
+  </section>
+
   <!-- OPEN SOURCE -->
   <section class="opensource animate-in">
     <div class="opensource-card">
@@ -1134,7 +1224,7 @@
         <h2>Open source by default</h2>
         <p>Fint's source code is publicly available. Read it, audit it, and verify our privacy claims yourself. Trust shouldn't require faith. It should be earned through transparency.</p>
       </div>
-      <a href="https://github.com/chukaufo/fint" class="github-btn">
+      <a href="https://github.com/chukaufo/fint" class="github-btn" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
         View on GitHub
       </a>
@@ -1145,7 +1235,7 @@
     <span class="footer-left">© 2026 Fint. Built by Chuka Uwefoh.</span>
     <div class="footer-right">
       <a href="privacy-policy/">Privacy Policy</a>
-      <a href="https://github.com/chukaufo/fint">GitHub</a>
+      <a href="https://github.com/chukaufo/fint" target="_blank" rel="noopener">GitHub</a>
     </div>
   </footer>
 
@@ -1178,7 +1268,6 @@
 
       function getPos(slideIdx, activeIdx) {
         var diff = slideIdx - activeIdx;
-        // normalise to -2..2 range with wrap
         if (diff >  2) diff -= TOTAL;
         if (diff < -2) diff += TOTAL;
         if (diff === 0)  return 'pos-active';
@@ -1193,12 +1282,7 @@
         var prev = current;
         current = ((idx % TOTAL) + TOTAL) % TOTAL;
         slides.forEach(function(s, i) {
-          var newPos = getPos(i, current);
-          var oldPos = getPos(i, prev);
-          // If a slide is jumping more than 1 step (wrap-around repositioning),
-          // suppress its transition briefly so it snaps rather than animates through the centre
           var oldDiff = Math.abs(i - prev);
-          var newDiff = Math.abs(i - current);
           if (oldDiff > 2 && oldDiff < TOTAL - 1) {
             s.style.transition = 'none';
             requestAnimationFrame(function() {
@@ -1207,7 +1291,7 @@
               });
             });
           }
-          s.className = 'iphone-slide ' + newPos;
+          s.className = 'iphone-slide ' + getPos(i, current);
         });
         tabs.forEach(function(t, i) {
           t.classList.toggle('active', i === current);
@@ -1217,7 +1301,6 @@
         });
       }
 
-      // Tab clicks — reset timer on every manual interaction
       tabs.forEach(function(t) {
         t.addEventListener('click', function() {
           startAuto();
@@ -1225,7 +1308,6 @@
         });
       });
 
-      // Dot clicks
       dots.forEach(function(d) {
         d.addEventListener('click', function() {
           startAuto();
@@ -1233,27 +1315,22 @@
         });
       });
 
-      // Click side slides to advance
       slides.forEach(function(s) {
         s.addEventListener('click', function() {
           if (s.classList.contains('pos-next') || s.classList.contains('pos-far-next')) {
-            startAuto();
-            goTo(current + 1);
+            startAuto(); goTo(current + 1);
           } else if (s.classList.contains('pos-prev') || s.classList.contains('pos-far-prev')) {
-            startAuto();
-            goTo(current - 1);
+            startAuto(); goTo(current - 1);
           }
         });
       });
 
-      // Keyboard nav (only when lightbox closed)
       document.addEventListener('keydown', function(e) {
         if (document.getElementById('lightbox').classList.contains('open')) return;
         if (e.key === 'ArrowLeft')  { startAuto(); goTo(current - 1); }
         if (e.key === 'ArrowRight') { startAuto(); goTo(current + 1); }
       });
 
-      // Touch swipe
       var touchStartX = 0;
       stage.addEventListener('touchstart', function(e) {
         touchStartX = e.touches[0].clientX;
@@ -1263,7 +1340,6 @@
         if (Math.abs(dx) > 40) { startAuto(); goTo(dx < 0 ? current + 1 : current - 1); }
       }, { passive: true });
 
-      // Auto-advance — always clears before setting so there's never two timers
       function startAuto() {
         clearInterval(autoTimer);
         autoTimer = setInterval(function() { goTo(current + 1); }, 3500);
@@ -1272,7 +1348,6 @@
       stage.addEventListener('mouseenter', function() { clearInterval(autoTimer); });
       stage.addEventListener('mouseleave', startAuto);
 
-      // Init
       goTo(0);
       startAuto();
 
@@ -1335,7 +1410,7 @@
         if (e.key === 'ArrowRight') lbStep(1);
       });
 
-    }); // end DOMContentLoaded
+    });
   </script>
 </body>
 </html>
